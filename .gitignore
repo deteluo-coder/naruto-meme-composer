@@ -1,4 +1,5 @@
 node_modules/
+promo/
 .DS_Store
 Thumbs.db
 *.log

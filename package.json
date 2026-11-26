@@ -1,14 +1,35 @@
 {
   "name": "naruto-meme-composer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "火影玩家字词组成器 —— 精准复刻原图 27 字与常用梗冷却机制，融合火影忍者手游主播热词与摸头村决斗场黑话的趣味造词程序。",
+  "homepage": "https://deteluo-coder.github.io/naruto-meme-composer/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/deteluo-coder/naruto-meme-composer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/deteluo-coder/naruto-meme-composer/issues"
+  },
   "main": "src/composer.js",
   "bin": {
-    "naruto-meme": "./cli.js"
+    "naruto-meme": "./cli.js",
+    "naruto-meme-composer": "./cli.js"
   },
+  "files": [
+    "index.html",
+    "cli.js",
+    "src/",
+    "assets/",
+    "start-web.bat",
+    "start-cli.bat",
+    "start.sh",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "test": "node --test tests/composer.test.js",
     "cli": "node cli.js",
+    "cli:play": "node cli.js --interactive",
     "cli:coke": "node cli.js --mode coke",
     "cli:chaos": "node cli.js --mode chaos",
     "serve": "npx --yes serve ."
