@@ -1,0 +1,25 @@
+{
+  "name": "naruto-meme-composer",
+  "version": "1.0.0",
+  "description": "火影玩家字词组成器 —— 精准复刻原图 27 字与常用梗冷却机制，融合火影忍者手游主播热词与摸头村决斗场黑话的趣味造词程序。",
+  "main": "src/composer.js",
+  "bin": {
+    "naruto-meme": "./cli.js"
+  },
+  "scripts": {
+    "test": "node --test tests/composer.test.js",
+    "cli": "node cli.js",
+    "cli:coke": "node cli.js --mode coke",
+    "cli:chaos": "node cli.js --mode chaos",
+    "serve": "npx --yes serve ."
+  },
+  "keywords": [
+    "naruto",
+    "火影忍者手游",
+    "摸头村",
+    "抽象词生成器",
+    "字词组成器",
+    "meme-generator"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="scroll">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>火影玩家字词组成器 | 摸头村抽象造词秘卷</title>
+  <meta name="description" content="火影忍者手游玩家专属抽象字词组成器：精准还原 27 字核心字库与常用梗冷却机制，融合 Coke 等主播热词与决斗场黑话，一键结印生成诡异抽象词语。">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">跳至结印造词主区域</a>
+
+  <!-- 顶部忍村导航栏 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-crest" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+            <rect x="3" y="3" width="42" height="42" rx="10" fill="none" stroke="currentColor" stroke-width="2.5"></rect>
+            <path d="M24 11c7.2 0 12 4.8 12 11.4 0 6.8-5.4 11.8-12.5 11.8-5.8 0-10-3.8-10-8.8 0-4.4 3.4-7.5 7.7-7.5 3.4 0 5.8 2.2 5.8 5.2 0 2.3-1.8 4-4.1 4-1.7 0-2.9-1.1-2.9-2.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"></path>
+            <path d="M12 36l6-5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"></path>
+            <circle cx="35.5" cy="12.5" r="2.5" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <span class="brand-kicker">KONOHA MEME SCROLL · 摸头村秘卷</span>
+          <h1 id="main-heading" tabindex="-1">火影玩家字词组成器</h1>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="快捷工具">
+        <button type="button" class="btn btn-ghost" id="open-workshop-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>字库工坊</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="open-glossary-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+            <path d="M8 7h8M8 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span>主播梗百科</span>
+        </button>
+        <button type="button" class="btn btn-ghost" id="theme-toggle-btn" aria-pressed="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"></circle>
+            <path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <span id="theme-toggle-label">月读暗色</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <!-- 模式预设与核心操作横幅 -->
+    <section class="hero-stage" aria-labelledby="stage-title">
+      <div class="stage-top">
+        <div class="stage-copy">
+          <h2 id="stage-title">结印随机造词台</h2>
+          <p class="stage-lead">
+            从 <strong>雷、霆、痞、绷、猪、咪、骚、刚</strong> 等经典字库与火影主播热梗中随机抽取，按
+            <code>AB</code>、<code>ABC</code>、<code>ABCCD</code>、<code>AB是个啥CD</code>
+            等诡异结构瞬间成词。内置<strong>常用组合防复读冷却池</strong>，有梗但不落俗套。
+          </p>
+        </div>
+
+        <div class="stage-primary-cta">
+          <button type="button" class="btn btn-seal" id="generate-btn">
+            <span class="seal-stamp" aria-hidden="true">印</span>
+            <span class="seal-btn-copy">
+              <strong>结印出词</strong>
+              <small>快捷键 Space</small>
+            </span>
+          </button>
+          <div class="secondary-cta-row">
+            <button type="button" class="btn btn-secondary" id="copy-all-btn">复制本批词条</button>
+            <button type="button" class="btn btn-secondary" id="export-poster-btn">生成摸头战报图</button>
+            <button type="button" class="btn btn-secondary" id="stop-speech-btn" hidden>停止朗读</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 一键预设风格栏 -->
+      <div class="preset-bar" role="group" aria-label="造词风格预设">
+        <button type="button" class="preset-pill is-active" data-preset="original" aria-pressed="true">
+          <span class="preset-name">原图原味模式</span>
+          <span class="preset-desc">严格 27 字 + 10 常用梗 + 4 格式</span>
+        </button>
+        <button type="button" class="preset-pill" data-preset="coke" aria-pressed="false">
+          <span class="preset-name">Coke 红温直播间</span>
+          <span class="preset-desc">我嘞个 / 汗流浃背 / 闹麻红温体</span>
+        </button>
+        <button type="button" class="preset-pill" data-preset="arena" aria-pressed="false">
+          <span class="preset-name">摸头村决斗场</span>
+          <span class="preset-desc">魔方替身 / 顶霸体 / 超标阴间梗</span>
+        </button>
+        <button type="button" class="preset-pill" data-preset="chaos" aria-pressed="false">
+          <span class="preset-name">六道终极混沌</span>
+          <span class="preset-desc">全词库 + 秽土须佐前缀 + 全模板</span>
+        </button>
+      </div>
+
+      <!-- 实时池状态指标条 -->
+      <div class="pool-telemetry" aria-label="当前词池状态">
+        <span class="telemetry-item">已启用单字 <strong id="stat-chars">27</strong> 枚</span>
+        <span class="telemetry-sep" aria-hidden="true">/</span>
+        <span class="telemetry-item">常用组合 <strong id="stat-combos">10</strong> 组</span>
+        <span class="telemetry-sep" aria-hidden="true">/</span>
+        <span class="telemetry-item">已选格式 <strong id="stat-patterns">4</strong> 种</span>
+        <span class="telemetry-sep" aria-hidden="true">/</span>
+        <span class="telemetry-item">本轮触发熟梗 <strong id="stat-triggered">0</strong> 条</span>
+      </div>
+
+      <!-- 结果展示主网格（默认 4 张卷轴词牌） -->
+      <ul class="results-grid" id="results-grid" role="list" aria-label="本次生成的诡异词语列表">
+        <!-- JS 动态渲染 -->
+      </ul>
+    </section>
+
+    <!-- 规则控制台与收容所双栏区 -->
+    <div class="workbench-layout">
+      <!-- 左侧：规则与词池调音台 -->
+      <section class="panel control-panel" aria-labelledby="controls-heading">
+        <div class="panel-header">
+          <h2 id="controls-heading">结印参数调音台</h2>
+          <button type="button" class="btn btn-text" id="reset-cooldown-btn">清空梗冷却池</button>
+        </div>
+
+        <div class="slider-grid">
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="count-range">单次生成词数</label>
+              <output for="count-range" id="count-output" class="metric-pill">4 个</output>
+            </div>
+            <p class="field-hint" id="count-hint">原图默认每次挑选生成 4 个词语，最多可一次生成 12 个。</p>
+            <input type="range" id="count-range" min="1" max="12" step="1" value="4" aria-describedby="count-hint">
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="combo-rate-range">常用组合掺入概率</label>
+              <output for="combo-rate-range" id="combo-rate-output" class="metric-pill">28%（推荐）</output>
+            </div>
+            <p class="field-hint" id="combo-rate-hint">调低则更纯血随机、创意拉满；为 0% 时完全禁用常用组合。批内自动限流防刷屏。</p>
+            <input type="range" id="combo-rate-range" min="0" max="70" step="2" value="28" aria-describedby="combo-rate-hint">
+          </div>
+        </div>
+
+        <div class="toggle-strip">
+          <label class="switch-row" for="avoid-repeat-checkbox">
+            <input type="checkbox" id="avoid-repeat-checkbox" checked>
+            <span>同词避免无意义重字（保留 <code>ABCCD</code> 的 <code>CC</code> 叠字规律，但避免 <code>AB</code> 变成“雷雷”）</span>
+          </label>
+        </div>
+
+        <!-- 词包选择 -->
+        <fieldset class="chip-fieldset">
+          <legend>词库扩展包开关</legend>
+          <div class="pack-grid" id="pack-toggles">
+            <!-- JS 渲染 -->
+          </div>
+        </fieldset>
+
+        <!-- 格式模板选择 -->
+        <fieldset class="chip-fieldset">
+          <legend>造词格式模板（支持多选）</legend>
+          <div class="pattern-chips" id="pattern-toggles">
+            <!-- JS 渲染 -->
+          </div>
+        </fieldset>
+
+        <!-- 语音整活参数折叠面板（原生 details） -->
+        <details class="sub-disclosure">
+          <summary>主播整活语音播报设置（点击卡片“朗读”按钮手动触发）</summary>
+          <div class="disclosure-body">
+            <div class="voice-controls">
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="speech-rate-range">朗读语速</label>
+                  <output for="speech-rate-range" id="speech-rate-output" class="metric-pill">1.05x</output>
+                </div>
+                <input type="range" id="speech-rate-range" min="0.6" max="1.8" step="0.05" value="1.05">
+              </div>
+              <div class="field-group">
+                <div class="field-label-row">
+                  <label for="speech-pitch-range">音调（低沉磁性 / 尖锐鬼畜）</label>
+                  <output for="speech-pitch-range" id="speech-pitch-output" class="metric-pill">1.00</output>
+                </div>
+                <input type="range" id="speech-pitch-range" min="0.5" max="1.6" step="0.05" value="1.00">
+              </div>
+            </div>
+            <div class="voice-preset-row">
+              <button type="button" class="btn btn-xs" data-voice-preset="amaterasu">阿玛忒拉斯磁性慢腔</button>
+              <button type="button" class="btn btn-xs" data-voice-preset="fj">FJ 极速骚话解说</button>
+              <button type="button" class="btn btn-xs" data-voice-preset="normal">标准人声</button>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 右侧：圣经收藏夹 & 历史结印记录 -->
+      <aside class="panel archive-panel" aria-labelledby="archive-heading">
+        <div class="panel-header">
+          <h2 id="archive-heading">摸头村圣经档案</h2>
+          <div class="tab-switch" role="tablist" aria-label="档案视图切换">
+            <button type="button" role="tab" id="tab-favorites" class="tab-btn is-active" aria-selected="true" aria-controls="panel-favorites">
+              圣经收藏 (<span id="fav-count">0</span>)
+            </button>
+            <button type="button" role="tab" id="tab-history" class="tab-btn" aria-selected="false" aria-controls="panel-history">
+              历史结印 (<span id="history-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div id="panel-favorites" role="tabpanel" aria-labelledby="tab-favorites" class="archive-pane">
+          <div class="archive-toolbar">
+            <button type="button" class="btn btn-xs" id="copy-favorites-btn">一键复制圣经全集</button>
+            <button type="button" class="btn btn-xs btn-danger-ghost" id="clear-favorites-btn">清空收藏</button>
+          </div>
+          <ul id="favorites-list" class="archive-list" role="list">
+            <!-- JS 渲染 -->
+          </ul>
+        </div>
+
+        <div id="panel-history" role="tabpanel" aria-labelledby="tab-history" class="archive-pane" hidden>
+          <div class="archive-toolbar">
+            <span class="archive-note">保留最近 40 条结印记录，点词即复制</span>
+            <button type="button" class="btn btn-xs btn-danger-ghost" id="clear-history-btn">清空历史</button>
+          </div>
+          <ul id="history-list" class="archive-list" role="list">
+            <!-- JS 渲染 -->
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>木叶飞舞之处，抽象亦生生不息 · 火影玩家字词组成器（纯前端离线可用，支持一键部署 GitHub Pages）</p>
+      <p class="footer-sub">原图 27 字与 10 组常用梗完整内嵌，主播扩展词库仅供玩家玩梗娱乐。</p>
+    </div>
+  </footer>
+
+  <!-- 原生模态弹窗 1：字库与句式工坊 -->
+  <dialog id="workshop-dialog" class="modal-dialog" closedby="any" aria-labelledby="workshop-title">
+    <div class="dialog-surface">
+      <header class="dialog-header">
+        <div>
+          <span class="dialog-kicker">CUSTOM LEXICON WORKSHOP</span>
+          <h1 id="workshop-title">字库与魔改句式工坊</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="btn btn-icon-close" aria-label="关闭字库工坊">关闭</button>
+        </form>
+      </header>
+
+      <div class="dialog-body">
+        <!-- 添加自定义内容表单 -->
+        <section class="workshop-section" aria-labelledby="ws-add-heading">
+          <h2 id="ws-add-heading">追加自定义字词与模板</h2>
+          <div class="workshop-form-grid">
+            <form id="add-chars-form" class="mini-form">
+              <label for="custom-chars-input">追加单字（连续输入或逗号分隔）</label>
+              <p class="field-hint" id="custom-chars-hint">例如：牢、寄、酷、巅 或直接输入 <code>牢寄酷巅</code></p>
+              <div class="inline-input-row">
+                <input type="text" id="custom-chars-input" placeholder="输入想加入的单字…" aria-describedby="custom-chars-hint" required>
+                <button type="submit" class="btn btn-primary-sm">添加单字</button>
+              </div>
+            </form>
+
+            <form id="add-combos-form" class="mini-form">
+              <label for="custom-combos-input">追加常用组合（2～4字，逗号分隔）</label>
+              <p class="field-hint" id="custom-combos-hint">例如：<code>小猫老弟, 摸头村, 牢水, 汗流浃背</code></p>
+              <div class="inline-input-row">
+                <input type="text" id="custom-combos-input" placeholder="输入想加入的常用梗…" aria-describedby="custom-combos-hint" required>
+                <button type="submit" class="btn btn-primary-sm">添加组合</button>
+              </div>
+            </form>
+
+            <form id="add-pattern-form" class="mini-form mini-form-wide">
+              <label for="custom-pattern-input">自定义造词格式模板</label>
+              <p class="field-hint" id="custom-pattern-hint">
+                大写字母 <code>A-Z</code> 代表随机单字（同字母必叠字），<code>{P}</code> 代表忍者前缀。例：<code>A不A啊这BC</code>、<code>{P}AB是个啥CC</code>
+              </p>
+              <div class="inline-input-row">
+                <input type="text" id="custom-pattern-input" placeholder="例：AB真给我整CD了" aria-describedby="custom-pattern-hint" required>
+                <button type="submit" class="btn btn-primary-sm">新增格式</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 单字可视化点选禁用/启用 -->
+        <section class="workshop-section" aria-labelledby="ws-chars-heading">
+          <div class="section-row">
+            <h2 id="ws-chars-heading">当前激活单字池（点击单个字可随时开关）</h2>
+            <span class="badge-muted" id="ws-chars-summary"></span>
+          </div>
+          <div class="token-cloud" id="ws-char-cloud">
+            <!-- JS 渲染 -->
+          </div>
+        </section>
+
+        <!-- 常用组合可视化点选禁用/启用 -->
+        <section class="workshop-section" aria-labelledby="ws-combos-heading">
+          <div class="section-row">
+            <h2 id="ws-combos-heading">当前激活常用组合（点击可随时禁用或恢复）</h2>
+            <span class="badge-muted" id="ws-combos-summary"></span>
+          </div>
+          <div class="token-cloud" id="ws-combo-cloud">
+            <!-- JS 渲染 -->
+          </div>
+        </section>
+
+        <!-- 导入导出配置 -->
+        <section class="workshop-section" aria-labelledby="ws-io-heading">
+          <h2 id="ws-io-heading">配置备份与重置</h2>
+          <div class="io-actions">
+            <button type="button" class="btn btn-secondary" id="export-config-btn">导出词库配置 JSON</button>
+            <label for="import-config-input" class="btn btn-secondary file-btn-label">导入配置 JSON</label>
+            <input type="file" id="import-config-input" accept=".json,application/json" class="visually-hidden">
+            <button type="button" class="btn btn-danger-ghost" id="reset-all-btn">恢复原图出厂设置</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 原生模态弹窗 2：火影主播梗百科 -->
+  <dialog id="glossary-dialog" class="modal-dialog" closedby="any" aria-labelledby="glossary-title">
+    <div class="dialog-surface">
+      <header class="dialog-header">
+        <div>
+          <span class="dialog-kicker">STREAMER LORE ARCHIVE</span>
+          <h1 id="glossary-title">火影主播 &amp; 摸头村梗百科</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="btn btn-icon-close" aria-label="关闭主播梗百科">关闭</button>
+        </form>
+      </header>
+
+      <div class="dialog-body">
+        <p class="glossary-intro">收录本词库整合的火影忍者手游主播（Coke、小豪、世一水、拖更云、秋风、FJ、乌鸦、十四、拔皇及策划帕克等）代表热梗出处，方便萌新秒懂。</p>
+        <dl class="glossary-list" id="glossary-list">
+          <!-- JS 渲染 -->
+        </dl>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 视觉 toast 轻提示与单一集中无障碍播报区（放在主容器外，不落入 dialog inert 子树） -->
+  <div id="toast-banner" class="toast-banner" aria-hidden="true"></div>
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="./src/lexicon.js"></script>
+  <script defer src="./src/composer.js"></script>
+  <script defer src="./src/poster.js"></script>
+  <script defer src="./src/app.js"></script>
+</body>
+</html>
